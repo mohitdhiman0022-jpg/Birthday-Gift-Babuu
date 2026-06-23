@@ -1,0 +1,206 @@
+<!index html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    overflow:hidden;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3,#ffb199);
+}
+
+.container{
+    text-align:center;
+    color:white;
+    padding:20px;
+    z-index:10;
+    animation:fadeIn 2s ease;
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:15px;
+    animation:bounce 2s infinite;
+}
+
+.message{
+    font-size:1.3rem;
+    max-width:600px;
+    margin:auto;
+    line-height:1.7;
+}
+
+.cake{
+    font-size:5rem;
+    margin:20px 0;
+    animation:float 3s ease-in-out infinite;
+}
+
+.btn{
+    margin-top:25px;
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4f81;
+    font-size:1rem;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:600px){
+    h1{
+        font-size:2.2rem;
+    }
+
+    .message{
+        font-size:1rem;
+    }
+
+    .cake{
+        font-size:4rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+    <h1>🎉 Happy Birthday! 🎉</h1>
+
+    <div class="cake">🎂</div>
+
+    <p class="message">
+        Wishing you a day filled with happiness, laughter,
+        love, and unforgettable memories. May all your dreams
+        come true and may this year bring endless success and joy.
+        Have an amazing birthday! ❤️✨
+    </p>
+
+    <button class="btn" onclick="showWish()">
+        Click for Surprise 🎁
+    </button>
+</div>
+
+<script>
+function showWish(){
+    alert("🎂 Happy Birthday! May your life be filled with happiness, success, and lots of love! ❤️");
+}
+
+/* Confetti Animation */
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+function resizeCanvas(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+const confetti = [];
+
+for(let i=0;i<200;i++){
+    confetti.push({
+        x: Math.random()*canvas.width,
+        y: Math.random()*canvas.height - canvas.height,
+        r: Math.random()*6 + 2,
+        d: Math.random()*200,
+        color: `hsl(${Math.random()*360},100%,50%)`,
+        tilt: Math.random()*10 - 10
+    });
+}
+
+function drawConfetti(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    confetti.forEach((c)=>{
+        ctx.beginPath();
+        ctx.lineWidth = c.r;
+        ctx.strokeStyle = c.color;
+
+        ctx.moveTo(c.x + c.tilt, c.y);
+        ctx.lineTo(c.x, c.y + c.tilt + c.r);
+        ctx.stroke();
+    });
+
+    updateConfetti();
+}
+
+let angle = 0;
+
+function updateConfetti(){
+    angle += 0.01;
+
+    confetti.forEach((c)=>{
+        c.y += (Math.cos(angle + c.d) + 3 + c.r/2)/2;
+        c.x += Math.sin(angle);
+
+        if(c.y > canvas.height){
+            c.y = -20;
+            c.x = Math.random()*canvas.width;
+        }
+    });
+}
+
+function animate(){
+    drawConfetti();
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
